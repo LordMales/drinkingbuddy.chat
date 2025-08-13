@@ -5,8 +5,12 @@ defmodule DrinkingbuddychatWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :auth do
+    plug DrinkingbuddychatWeb.AuthPlug
+  end
+
   scope "/api", DrinkingbuddychatWeb do
-    pipe_through :api
+    pipe_through [:api, :auth]
     resources "/messages", MessageController, except: [:new, :edit]
     # match :options, "/messages", MessageController, :options
   end

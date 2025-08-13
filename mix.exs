@@ -51,7 +51,11 @@ defmodule Drinkingbuddychat.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:cors_plug, "~> 3.0"}
+      {:cors_plug, "~> 3.0"},
+      {:joken, "~> 2.6"},
+      {:joken_jwks, "~> 1.6"},
+      {:finch, "~> 0.18"},
+      {:tesla, "~> 1.7"}
     ]
   end
 

@@ -15,6 +15,8 @@ defmodule Drinkingbuddychat.Application do
       # Start a worker by calling: Drinkingbuddychat.Worker.start_link(arg)
       # {Drinkingbuddychat.Worker, arg},
       # Start to serve requests, typically the last entry
+      {Finch, name: DrinkingbuddychatFinch},
+      Drinkingbuddychat.AuthJWKS,
       DrinkingbuddychatWeb.Endpoint
     ]
 

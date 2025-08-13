@@ -11,7 +11,6 @@ config :drinkingbuddychat, Drinkingbuddychat.Repo,
   pool_size: 10,
   migration_default_prefix: "chat"
 
-
 # For development, we disable any cache and enable
 # debugging and code reloading.
 #
@@ -27,6 +26,10 @@ config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
   debug_errors: true,
   secret_key_base: "H+doi3CJ4mW26D7BEYdnc5egtmFir090rturSapQHy2G34xKinSdqsq6yINmlafl",
   watchers: []
+
+config :drinkingbuddychat, Drinkingbuddychat.Auth,
+  issuer: "https://drinkingbuddy.kinde.com",
+  audience: "drinkingbuddy.kinde.dev"
 
 # ## SSL Support
 #
