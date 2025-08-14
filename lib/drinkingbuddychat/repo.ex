@@ -3,6 +3,6 @@ defmodule Drinkingbuddychat.Repo do
     otp_app: :drinkingbuddychat,
     adapter: Ecto.Adapters.Postgres
 
-  @impl true
-  def default_options(_op), do: [prefix: "chat"]
+  # @impl true
+  # def default_options(_op), do: [prefix: "chat"]
 end

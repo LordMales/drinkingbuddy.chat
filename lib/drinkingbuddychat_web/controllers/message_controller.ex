@@ -1,5 +1,6 @@
 defmodule DrinkingbuddychatWeb.MessageController do
   use DrinkingbuddychatWeb, :controller
+  require Logger
 
   alias Drinkingbuddychat.Messages
   alias Drinkingbuddychat.Messages.Message
@@ -7,6 +8,9 @@ defmodule DrinkingbuddychatWeb.MessageController do
   action_fallback DrinkingbuddychatWeb.FallbackController
 
   def index(conn, _params) do
+    subject = Drinkingbuddychat.AuthHelpers.require_sub(conn)
+    Logger.debug("User: #{inspect(subject)}\n")
+
     messages = Messages.list_messages()
     render(conn, :index, messages: messages)
   end
