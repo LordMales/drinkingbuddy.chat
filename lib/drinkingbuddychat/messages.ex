@@ -18,7 +18,17 @@ defmodule Drinkingbuddychat.Messages do
 
   """
   def list_messages do
-    Repo.all(Message, prefix: :chat)
+    Repo.all(Message)
+  end
+
+  def messages_by_chat(chat_id) when is_binary(chat_id) do
+    messages =
+      Message
+      |> where([m], m.chatId == ^chat_id)
+      |> select([m], m.content)
+      |> Repo.all()
+
+    messages
   end
 
   @doc """
@@ -35,7 +45,7 @@ defmodule Drinkingbuddychat.Messages do
       ** (Ecto.NoResultsError)
 
   """
-  def get_message!(id), do: Repo.get!(Message, id, prefix: :chat)
+  def get_message!(id), do: Repo.get!(Message, id)
 
   @doc """
   Creates a message.
@@ -52,7 +62,7 @@ defmodule Drinkingbuddychat.Messages do
   def create_message(attrs) do
     %Message{}
     |> Message.changeset(attrs)
-    |> Repo.insert(prefix: :chat)
+    |> Repo.insert()
   end
 
   @doc """
@@ -70,7 +80,7 @@ defmodule Drinkingbuddychat.Messages do
   def update_message(%Message{} = message, attrs) do
     message
     |> Message.changeset(attrs)
-    |> Repo.update(prefix: :chat)
+    |> Repo.update()
   end
 
   @doc """
@@ -86,7 +96,7 @@ defmodule Drinkingbuddychat.Messages do
 
   """
   def delete_message(%Message{} = message) do
-    Repo.delete(message, prefix: :chat)
+    Repo.delete(message)
   end
 
   @doc """

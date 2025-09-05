@@ -55,7 +55,7 @@ defmodule Drinkingbuddychat.MixProject do
       {:joken, "~> 2.6"},
       {:joken_jwks, "~> 1.6"},
       {:finch, "~> 0.18"},
-      {:tesla, "~> 1.7"}
+      {:tesla, "~> 1.7"},
     ]
   end
 

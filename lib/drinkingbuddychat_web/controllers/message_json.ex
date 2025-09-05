@@ -15,12 +15,15 @@ defmodule DrinkingbuddychatWeb.MessageJSON do
     data(message)
   end
 
+  def show(%Message{} = message), do: data(message)
+
   defp data(%Message{} = message) do
     %{
       id: message.id,
-      user_id: message.userId,
+      chatParticipantId: message.chat_participant_id,
       content: message.content,
-      receiver_id: message.receiverId
+      createdAt: message.created_at |> to_string(),
+      chatId: message.chat_id
     }
   end
 end

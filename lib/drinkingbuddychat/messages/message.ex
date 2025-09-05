@@ -2,18 +2,20 @@ defmodule Drinkingbuddychat.Messages.Message do
   use Ecto.Schema
   import Ecto.Changeset
 
-  schema "messages" do
-    field :userId, :string
-    field :content, :string
-    field :receiverId, :string
+  @primary_key {:id, :binary_id, autogenerate: true, source: :Id}
+  @foreign_key_type :binary_id
 
-    timestamps(type: :utc_datetime)
+  schema "Messages" do
+    field :chat_id, :binary_id, source: :ChatId
+    field :chat_participant_id, :binary_id, source: :ChatParticipantId
+    field :content, :string, source: :Content
+    field :created_at, :utc_datetime, source: :CreatedAt
   end
 
   @doc false
   def changeset(message, attrs) do
     message
-    |> cast(attrs, [:userId, :content, :receiverId])
-    |> validate_required([:userId, :content, :receiverId])
+    |> cast(attrs, [:chat_id, :content, :chat_participant_id])
+    |> validate_required([:chat_id, :content, :chat_participant_id])
   end
 end
