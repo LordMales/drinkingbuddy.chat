@@ -59,7 +59,7 @@ RUN chown nobody /app
 ENV MIX_ENV=prod
 
 # Only copy the final release from the build stage
-COPY --from=build --chown=nobody:root /app/_build/prod/rel/your_app ./
+COPY --from=build --chown=nobody:root /app/_build/prod/rel/drinkingbuddychat ./
 
 USER nobody
 
@@ -67,4 +67,4 @@ USER nobody
 EXPOSE 4000
 
 # Start the Phoenix server
-CMD ["/app/bin/your_app", "start"]
+CMD ["/app/bin/drinkingbuddychat", "start"]
