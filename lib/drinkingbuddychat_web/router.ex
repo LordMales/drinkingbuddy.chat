@@ -16,8 +16,8 @@ defmodule DrinkingbuddychatWeb.Router do
     # match :options, "/messages", MessageController, :options
   end
 
-  scope "/health", DrinkingbuddychatWeb do
-    get "/", HealthcheckController, :index
+  scope "/", DrinkingbuddychatWeb do
+    get "/health", HealthcheckController, :index
     get "/connection", HealthcheckController, :check_conn
   end
 
