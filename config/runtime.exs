@@ -62,10 +62,10 @@ if config_env() == :prod do
       port: port
     ],
     secret_key_base: secret_key_base,
-    check_origin: [
-      "https://" <> host,
-      System.get_env("ALLOWED_ORIGIN")
-    ]
+    #check_origin: [
+      #"https://" <> host,
+      #System.get_env("ALLOWED_ORIGIN")
+    #]
 
   # ## SSL Support
   #
