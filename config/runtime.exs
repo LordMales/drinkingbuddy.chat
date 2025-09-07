@@ -62,6 +62,7 @@ if config_env() == :prod do
       port: port
     ],
     secret_key_base: secret_key_base
+    force_ssl: [hsts: true, rewrite_on: [:x_forward_proto]]
     #check_origin: [
       #"https://" <> host,
       #System.get_env("ALLOWED_ORIGIN")
