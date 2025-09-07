@@ -13,9 +13,9 @@ RUN MIX_ENV=prod mix deps.get --only prod
 RUN MIX_ENV=prod mix deps.compile
 
 # If you have /assets (even if API, skip if not present)
-COPY assets assets
-RUN [ -d assets ] && npm ci --prefix assets && npm run build --prefix assets || true
-RUN MIX_ENV=prod mix assets.deploy
+#COPY assets assets
+#RUN [ -d assets ] && npm ci --prefix assets && npm run build --prefix assets || true
+#RUN MIX_ENV=prod mix assets.deploy
 
 # App code
 COPY lib lib

@@ -18,6 +18,7 @@ defmodule DrinkingbuddychatWeb.Router do
 
   scope "/health", DrinkingbuddychatWeb do
     get "/", HealthcheckController, :index
+    get "/connection", HealthcheckController, :check_conn
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
