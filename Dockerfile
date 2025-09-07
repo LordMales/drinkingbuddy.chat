@@ -28,7 +28,7 @@ FROM debian:bookworm-slim AS runner
 ARG DEBIAN_FRONTEND=noninteractive
 ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
 ENV LANG=C.UTF-8
-RUN apt-get update && apt-get install -y openssl ca-certificates ncurses-base && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recomends openssl ca-certificates ncurses-base && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 RUN useradd --create-home app
 COPY --from=build /app/_build/prod/rel/drinkingbuddychat ./
