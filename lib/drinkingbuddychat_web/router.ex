@@ -12,13 +12,12 @@ defmodule DrinkingbuddychatWeb.Router do
   scope "/api", DrinkingbuddychatWeb do
     #pipe_through [:api]
     pipe_through [:api, :auth]
-    resources "/messages", MessageController, except: [:new, :edit]
+    #resources "/messages", MessageController, except: [:new, :edit]
     # match :options, "/messages", MessageController, :options
   end
 
   scope "/", DrinkingbuddychatWeb do
     get "/health", HealthcheckController, :index
-    get "/connection", HealthcheckController, :check_conn
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
