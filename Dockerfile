@@ -25,6 +25,8 @@ RUN MIX_ENV=prod mix release
 
 # ---- Run image ----
 FROM debian:bookworm-slim AS runner
+ARG DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
 ENV LANG=C.UTF-8
 RUN apt-get update && apt-get install -y openssl ca-certificates ncurses-base && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
