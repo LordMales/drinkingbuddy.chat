@@ -23,7 +23,8 @@ defmodule DrinkingbuddychatWeb.MessageJSON do
       chatParticipantId: message.chat_participant_id,
       content: message.content,
       createdAt: message.created_at |> to_string(),
-      chatId: message.chat_id
+      chatId: message.chat_id,
+      isSender: :false
     }
   end
 end

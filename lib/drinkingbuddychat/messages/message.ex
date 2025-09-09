@@ -2,6 +2,8 @@ defmodule Drinkingbuddychat.Messages.Message do
   use Ecto.Schema
   import Ecto.Changeset
 
+  require Logger
+
   @primary_key {:id, :binary_id, autogenerate: true, source: :Id}
   @foreign_key_type :binary_id
 
@@ -14,8 +16,11 @@ defmodule Drinkingbuddychat.Messages.Message do
 
   @doc false
   def changeset(message, attrs) do
+    Logger.debug("Message in change set: #{inspect(message)}")
+    Logger.debug("Attributes in change set: #{inspect(attrs)}")
+
     message
-    |> cast(attrs, [:chat_id, :content, :chat_participant_id])
-    |> validate_required([:chat_id, :content, :chat_participant_id])
+    |> cast(attrs, [:chat_id, :content, :chat_participant_id, :created_at])
+    |> validate_required([:chat_id, :content, :chat_participant_id, :created_at])
   end
 end
