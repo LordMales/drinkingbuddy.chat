@@ -1,5 +1,5 @@
 # Use Elixir 1.18.4 with Erlang 26
-FROM elixir:1.18.4-erlang-26-alpine AS build
+FROM elixir:1.18.4-otp-26-alpine AS build
 
 # Install build dependencies
 RUN apk add --no-cache build-base git python3 curl
