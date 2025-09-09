@@ -1,5 +1,5 @@
 # Use Elixir 1.18.4 with Erlang 26
-FROM elixir:1.18.4-otp-26-alpine AS build
+FROM elixir:1.18.4-erlang-26-alpine AS build
 
 # Install build dependencies
 RUN apk add --no-cache build-base git python3 curl
@@ -48,9 +48,9 @@ FROM alpine:3.20 AS app
 RUN apk add --no-cache libstdc++ openssl ncurses-libs
 
 # Set the locale
-ENV LANG en_US.UTF-8
-ENV LANGUAGE en_US:en
-ENV LC_ALL en_US.UTF-8
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
 
 WORKDIR /app
 RUN chown nobody /app
