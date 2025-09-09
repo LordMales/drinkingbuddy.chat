@@ -45,7 +45,7 @@ RUN mix release
 FROM alpine:3.20 AS app
 
 # Install runtime dependencies
-RUN apk add --no-cache libstdc++ openssl ncurses-libs curl
+RUN apk add --no-cache libstdc++ openssl ncurses-libs
 
 # Set the locale
 ENV LANG en_US.UTF-8
