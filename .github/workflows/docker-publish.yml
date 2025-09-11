@@ -105,5 +105,5 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           curl -X POST \
-          -H "X-Deploy-Token: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}" \
+          -H "Bearer ${{ secrets.COOLIFY_DEPLOY_TOKEN }}" \
           ${{ secrets.COOLIFY_DEPLOY_URL }}
