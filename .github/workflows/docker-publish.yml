@@ -102,6 +102,7 @@ jobs:
         run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}
 
       - name: Notify Coolify to redeploy
+        if: github.event_name != 'pull_request'
         run: |
           curl -X POST \
           -H "X-Deploy-Token: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}" \
