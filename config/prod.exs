@@ -15,7 +15,8 @@ config :drinkingbuddychat, Drinkingbuddychat.Auth,
 
 config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
   # keep adapter here too if not already
-  force_ssl: [hsts: true, rewrite_on: [:x_forwarded_proto]]
+  force_ssl: [hsts: true, rewrite_on: [:x_forwarded_proto]],
+  check_origin: ["//*.manuelgraf.at"]
 
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
