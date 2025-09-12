@@ -15,7 +15,7 @@ config :drinkingbuddychat, Drinkingbuddychat.Auth,
 
 config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
   # keep adapter here too if not already
-  force_ssl: [hsts: true, rewrite_on: [:x_forwarded_proto]],
+  force_ssl: [hsts: true, rewrite_on: [:x_forwarded_proto], exclude: ["/socket/websocket"]],
   check_origin: ["//*.manuelgraf.at"]
 
 # Runtime production configuration, including reading
