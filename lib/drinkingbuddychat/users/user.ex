@@ -6,5 +6,6 @@ defmodule Drinkingbuddychat.Users.User do
 
   schema "Users" do
     field :kinde_subject, :string, source: :KindeSubject
+    field :display_name, :string,  source: :DisplayName
   end
 end

@@ -12,8 +12,9 @@ defmodule DrinkingbuddychatWeb.Router do
   scope "/api", DrinkingbuddychatWeb do
     #pipe_through [:api]
     pipe_through [:api, :auth]
-    #resources "/messages", MessageController, except: [:new, :edit]
-    # match :options, "/messages", MessageController, :options
+    resources "/messages", MessageController, except: [:new, :edit]
+    match :options, "/messages", MessageController, :options
+    match :get, "/messages/getForChat/:chatId", MessageController, :getForChat
   end
 
   scope "/", DrinkingbuddychatWeb do

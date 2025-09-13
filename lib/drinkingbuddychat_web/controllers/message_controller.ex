@@ -2,6 +2,7 @@ defmodule DrinkingbuddychatWeb.MessageController do
   use DrinkingbuddychatWeb, :controller
   require Logger
 
+  alias Postgrex.Messages
   alias Drinkingbuddychat.Messages
 
   action_fallback DrinkingbuddychatWeb.FallbackController
@@ -12,6 +13,18 @@ defmodule DrinkingbuddychatWeb.MessageController do
 
     messages = Messages.list_messages()
     render(conn, :index, messages: messages)
+  end
+
+  def getForChat(conn, %{"chatId" => chat_id}) when is_binary(chat_id) do
+    subject = Drinkingbuddychat.AuthHelpers.require_sub(conn)
+    Logger.info("Get Messages Request For user: #{subject}")
+
+    with {:ok, %{:messages => messages}} <- Messages.messages_by_chat(chat_id, subject) do
+      conn |> render(:index, messages: messages)
+    else
+      {:error, :not_found} -> conn |> send_resp(403, "Forbidden")
+      {:error, _} -> conn |> send_resp(500, "Error")
+    end
   end
 
   # def create(
