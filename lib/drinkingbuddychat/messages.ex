@@ -4,6 +4,10 @@ defmodule Drinkingbuddychat.Messages do
   """
 
   import Ecto.Query, warn: false
+  require Logger
+  alias Drinkingbuddychat.Messages.MessageDto
+  alias Drinkingbuddychat.Users.User
+  alias Drinkingbuddychat.ChatParticipants.ChatParticipant
   alias Drinkingbuddychat.Repo
 
   alias Drinkingbuddychat.Messages.Message
@@ -21,14 +25,40 @@ defmodule Drinkingbuddychat.Messages do
     Repo.all(Message)
   end
 
-  def messages_by_chat(chat_id) when is_binary(chat_id) do
-    messages =
-      Message
-      |> where([m], m.chatId == ^chat_id)
-      |> select([m], m.content)
-      |> Repo.all()
+  @spec messages_by_chat(binary(), binary()) ::
+          {:error, any()} | {:ok, %{messages: [%MessageDto{}]}}
+  def messages_by_chat(chat_id, user_subject)
+      when is_binary(chat_id) and is_binary(user_subject) do
+    query =
+      from(
+        cp in ChatParticipant,
+        where: cp.chat_id == ^chat_id,
+        left_join: u in User,
+        on: u.id == cp.user_id,
+        where: u.kinde_subject == ^user_subject,
+        select: {cp.id, u.display_name}
+      )
 
-    messages
+    with {participant_id, display_name} when is_binary(participant_id) <- Repo.one(query) do
+      messages =
+        Message
+        |> where([m], m.chat_id == ^chat_id)
+        |> order_by([m], m.created_at)
+        |> select([m], %MessageDto{
+          id: m.id,
+          chat_id: ^chat_id,
+          content: m.content,
+          created_at: m.created_at,
+          is_sender: m.chat_participant_id == ^participant_id,
+          chat_participant_id: m.chat_participant_id,
+          sender_name: ^display_name
+        })
+        |> Repo.all()
+
+      {:ok, %{messages: messages}}
+    else
+      nil -> {:error, :not_found}
+    end
   end
 
   @doc """

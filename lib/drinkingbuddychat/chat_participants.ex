@@ -10,19 +10,18 @@ defmodule Drinkingbuddychat.ChatParticipants do
 
 
   def by_kinde_subject_and_chat_id(kinde_subject, chat_id) when is_binary(kinde_subject) and is_binary(kinde_subject) do
-
-    participant_id =
+    result =
       from(
         cp in ChatParticipant,
         where: cp.chat_id == ^chat_id,
         join: u in User, on: cp.user_id == u.id,
           where: u.kinde_subject == ^kinde_subject,
-        select: cp.id,
+        select: { cp.id, u.display_name },
         limit: 1
       )
       |> Repo.one()
 
-    participant_id
+    result
   end
 
   def get_receiver(chat_id, sender_id) when is_binary(chat_id) and is_binary(sender_id) do

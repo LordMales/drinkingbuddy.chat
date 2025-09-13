@@ -21,7 +21,7 @@ defmodule DrinkingbuddychatWeb.ChatChannel do
       body == "" -> {:reply, {:error, %{reason: :emplty_message}}, socket}
       true ->
 
-        sender_id = ChatParticipants.by_kinde_subject_and_chat_id(from, chat_id)
+        { sender_id, sender_name } = ChatParticipants.by_kinde_subject_and_chat_id(from, chat_id)
         receiver_subjects = ChatParticipants.get_receiver(chat_id, sender_id)
 
         message = %{
@@ -34,7 +34,7 @@ defmodule DrinkingbuddychatWeb.ChatChannel do
         Logger.debug("Message: #{inspect(message)}")
 
         with {:ok, created_message} <- Messages.create_message(message) do
-          payload = MessageJSON.show(created_message)
+          payload = MessageJSON.show(created_message, sender_name)
 
           Enum.each(receiver_subjects, fn subject ->
             Logger.debug("subject: #{subject}")
