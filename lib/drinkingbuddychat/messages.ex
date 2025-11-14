@@ -21,16 +21,6 @@ defmodule Drinkingbuddychat.Messages do
     Repo.all(Message)
   end
 
-  def messages_by_chat(chat_id) when is_binary(chat_id) do
-    messages =
-      Message
-      |> where([m], m.chatId == ^chat_id)
-      |> select([m], m.content)
-      |> Repo.all()
-
-    messages
-  end
-
   @doc """
   Gets a single message.
 

@@ -5,14 +5,12 @@ defmodule DrinkingbuddychatWeb.MessageControllerTest do
   alias Drinkingbuddychat.Messages.Message
 
   @create_attrs %{
-    user_id: "some user_id",
-    content: "some content"
+    body: "some body"
   }
   @update_attrs %{
-    user_id: "some updated user_id",
-    content: "some updated content"
+    body: "some updated body"
   }
-  @invalid_attrs %{user_id: nil, content: nil}
+  @invalid_attrs %{body: nil}
 
   setup %{conn: conn} do
     {:ok, conn: put_req_header(conn, "accept", "application/json")}
@@ -34,8 +32,7 @@ defmodule DrinkingbuddychatWeb.MessageControllerTest do
 
       assert %{
                "id" => ^id,
-               "content" => "some content",
-               "user_id" => "some user_id"
+               "body" => "some body"
              } = json_response(conn, 200)["data"]
     end
 
@@ -56,8 +53,7 @@ defmodule DrinkingbuddychatWeb.MessageControllerTest do
 
       assert %{
                "id" => ^id,
-               "content" => "some updated content",
-               "user_id" => "some updated user_id"
+               "body" => "some updated body"
              } = json_response(conn, 200)["data"]
     end
 

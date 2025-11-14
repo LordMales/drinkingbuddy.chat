@@ -9,7 +9,7 @@ import Config
 
 config :drinkingbuddychat,
   ecto_repos: [Drinkingbuddychat.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime, binary_id: true]
 
 # Configures the endpoint
 config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,

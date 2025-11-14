@@ -1,7 +1,7 @@
 defmodule DrinkingbuddychatWeb.MessageSocket do
-  alias Drinkingbuddychat.Users.User
-  alias Drinkingbuddychat.Users
+  alias Drinkingbuddychat.Participants.Participant
   alias Drinkingbuddychat.AuthToken
+  alias Drinkingbuddychat.Participants
   use Phoenix.Socket
 
   require Logger
@@ -14,21 +14,22 @@ defmodule DrinkingbuddychatWeb.MessageSocket do
     token = strip_bearer(token_param)
 
     with {:ok, claims} <- AuthToken.verify_and_validate(token),
-    sub when is_binary(sub) <- subject_from_claims(claims),
-    {:ok, user} <- fetch_user(sub) do
+         sub when is_binary(sub) <- subject_from_claims(claims),
+         {:ok, user} <- fetch_participant(sub) do
       {
         :ok,
         socket
         |> assign(:current_user, user.id)
         |> assign(:current_user_sub, sub)
-        |> assign(:cliams, claims)
+        |> assign(:claims, claims)
       }
     else
       {:error, reason} ->
         Logger.warning("Socket auth failed: #{inspect(reason)}")
         :error
 
-      _ -> :error
+      _ ->
+        :error
     end
   end
 
@@ -47,10 +48,10 @@ defmodule DrinkingbuddychatWeb.MessageSocket do
   defp subject_from_claims(%{"sub" => s}) when is_binary(s), do: s
   defp subject_from_claims(_), do: nil
 
-  @spec fetch_user(binary()) :: {:ok, %User{}} | {:error, any()}
-  defp fetch_user(sub) when is_binary(sub) do
-    case Users.user_by_subject(sub) do
-      %User{} = user -> {:ok, user}
+  @spec fetch_participant(binary()) :: {:ok, %Participant{}} | {:error, any()}
+  defp fetch_participant(user_id) when is_binary(user_id) do
+    case Participants.get_participant_by_kinde_subject() do
+      %Participant{} = user -> {:ok, user}
       nil -> {:error, :not_found}
     end
   end

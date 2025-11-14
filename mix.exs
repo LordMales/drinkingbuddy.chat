@@ -56,6 +56,7 @@ defmodule Drinkingbuddychat.MixProject do
       {:joken_jwks, "~> 1.6"},
       {:finch, "~> 0.18"},
       {:tesla, "~> 1.7"},
+      {:rename, "~> 0.1.0", only: :dev}
     ]
   end
 

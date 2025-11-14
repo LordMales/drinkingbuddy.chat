@@ -5,11 +5,10 @@ config :drinkingbuddychat, Drinkingbuddychat.Repo,
   username: "user",
   password: "password",
   hostname: "localhost",
-  database: "drinkingbuddy-dev",
+  database: "postler-chat-dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
-  pool_size: 10,
-  migration_default_prefix: "chat"
+  pool_size: 10
 
 # For development, we disable any cache and enable
 # debugging and code reloading.

@@ -2,7 +2,6 @@ defmodule DrinkingbuddychatWeb.ChatChannel do
   alias DrinkingbuddychatWeb.ChangesetJSON
   alias Drinkingbuddychat.ChatParticipants
   alias Drinkingbuddychat.Messages
-  alias Drinkingbuddychat.Messages.Message
   alias DrinkingbuddychatWeb.MessageJSON
   alias DrinkingbuddychatWeb.Endpoint
   use DrinkingbuddychatWeb, :channel
@@ -13,14 +12,22 @@ defmodule DrinkingbuddychatWeb.ChatChannel do
   def join("chat", _payload, socket), do: {:ok, socket}
 
   @impl true
-  def handle_in("dm:new", %{"chatId" => chat_id, "body" => body}, %{assigns: %{current_user_sub: from }} = socket) when is_binary(from) do
+  def handle_in(
+        "dm:new",
+        %{"chatId" => chat_id, "body" => body},
+        %{assigns: %{current_user_sub: from}} = socket
+      )
+      when is_binary(from) do
     body = String.trim(to_string(body || ""))
 
     cond do
-      is_nil(chat_id) or chat_id == "" -> {:reply, {:error, %{reason: :missing_to}}, socket}
-      body == "" -> {:reply, {:error, %{reason: :emplty_message}}, socket}
-      true ->
+      is_nil(chat_id) or chat_id == "" ->
+        {:reply, {:error, %{reason: :missing_to}}, socket}
 
+      body == "" ->
+        {:reply, {:error, %{reason: :emplty_message}}, socket}
+
+      true ->
         sender_id = ChatParticipants.by_kinde_subject_and_chat_id(from, chat_id)
         receiver_subjects = ChatParticipants.get_receiver(chat_id, sender_id)
 
@@ -41,14 +48,13 @@ defmodule DrinkingbuddychatWeb.ChatChannel do
             Endpoint.broadcast("user:#{subject}", "message:created", payload)
           end)
 
-          payload = %{ payload | isSender: true }
+          payload = %{payload | isSender: true}
           push(socket, "message:created", payload)
           {:reply, {:ok, payload}, socket}
         else
           {:error, changeset} -> {:reply, {:error, ChangesetJSON.error(changeset)}, socket}
           other -> {:reply, {:error, inspect(other)}, socket}
         end
-
     end
   end
 end
