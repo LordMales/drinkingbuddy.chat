@@ -1,4 +1,4 @@
-defmodule Drinkingbuddychat.Repo.Migrations.CreateParticipants do
+defmodule PostlerChat.Repo.Migrations.CreateParticipants do
   use Ecto.Migration
 
   def change do

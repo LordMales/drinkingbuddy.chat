@@ -1,7 +1,7 @@
-defmodule Drinkingbuddychat.ChatsFixtures do
+defmodule PostlerChat.ChatsFixtures do
   @moduledoc """
   This module defines test helpers for creating
-  entities via the `Drinkingbuddychat.Chats` context.
+  entities via the `PostlerChat.Chats` context.
   """
 
   @doc """
@@ -13,7 +13,7 @@ defmodule Drinkingbuddychat.ChatsFixtures do
       |> Enum.into(%{
         title: "some title"
       })
-      |> Drinkingbuddychat.Chats.create_chat()
+      |> PostlerChat.Chats.create_chat()
 
     chat
   end

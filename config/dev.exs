@@ -1,7 +1,7 @@
 import Config
 
 # Configure your database
-config :drinkingbuddychat, Drinkingbuddychat.Repo,
+config :postler_chat, PostlerChat.Repo,
   username: "user",
   password: "password",
   hostname: "localhost",
@@ -16,7 +16,7 @@ config :drinkingbuddychat, Drinkingbuddychat.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
+config :postler_chat, PostlerChatWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
@@ -26,7 +26,7 @@ config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
   secret_key_base: "H+doi3CJ4mW26D7BEYdnc5egtmFir090rturSapQHy2G34xKinSdqsq6yINmlafl",
   watchers: []
 
-config :drinkingbuddychat, Drinkingbuddychat.Auth,
+config :postler_chat, PostlerChat.Auth,
   issuer: "https://drinkingbuddy.kinde.com",
   audience: "drinkingbuddy.kinde.dev"
 
@@ -54,7 +54,7 @@ config :drinkingbuddychat, Drinkingbuddychat.Auth,
 # different ports.
 
 # Enable dev routes for dashboard and mailbox
-config :drinkingbuddychat, dev_routes: true
+config :postler_chat, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

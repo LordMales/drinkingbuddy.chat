@@ -1,9 +1,9 @@
-defmodule Drinkingbuddychat.MixProject do
+defmodule PostlerChat.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :drinkingbuddychat,
+      app: :postler_chat,
       version: "0.1.0",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -19,7 +19,7 @@ defmodule Drinkingbuddychat.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Drinkingbuddychat.Application, []},
+      mod: {PostlerChat.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end

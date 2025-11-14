@@ -1,23 +1,8 @@
-defmodule Drinkingbuddychat.MessagesFixtures do
+defmodule PostlerChat.MessagesFixtures do
   @moduledoc """
   This module defines test helpers for creating
-  entities via the `Drinkingbuddychat.Messages` context.
+  entities via the `PostlerChat.Messages` context.
   """
-
-  @doc """
-  Generate a message.
-  """
-  def message_fixture(attrs \\ %{}) do
-    {:ok, message} =
-      attrs
-      |> Enum.into(%{
-        content: "some content",
-        user_id: "some user_id"
-      })
-      |> Drinkingbuddychat.Messages.create_message()
-
-    message
-  end
 
   @doc """
   Generate a message.
@@ -28,7 +13,7 @@ defmodule Drinkingbuddychat.MessagesFixtures do
       |> Enum.into(%{
         body: "some body"
       })
-      |> Drinkingbuddychat.Messages.create_message()
+      |> PostlerChat.Messages.create_message()
 
     message
   end

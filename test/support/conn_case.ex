@@ -1,4 +1,4 @@
-defmodule DrinkingbuddychatWeb.ConnCase do
+defmodule PostlerChatWeb.ConnCase do
   @moduledoc """
   This module defines the test case to be used by
   tests that require setting up a connection.
@@ -11,7 +11,7 @@ defmodule DrinkingbuddychatWeb.ConnCase do
   we enable the SQL sandbox, so changes done to the database
   are reverted at the end of every test. If you are using
   PostgreSQL, you can even run database tests asynchronously
-  by setting `use DrinkingbuddychatWeb.ConnCase, async: true`, although
+  by setting `use PostlerChatWeb.ConnCase, async: true`, although
   this option is not recommended for other databases.
   """
 
@@ -20,19 +20,19 @@ defmodule DrinkingbuddychatWeb.ConnCase do
   using do
     quote do
       # The default endpoint for testing
-      @endpoint DrinkingbuddychatWeb.Endpoint
+      @endpoint PostlerChatWeb.Endpoint
 
-      use DrinkingbuddychatWeb, :verified_routes
+      use PostlerChatWeb, :verified_routes
 
       # Import conveniences for testing with connections
       import Plug.Conn
       import Phoenix.ConnTest
-      import DrinkingbuddychatWeb.ConnCase
+      import PostlerChatWeb.ConnCase
     end
   end
 
   setup tags do
-    Drinkingbuddychat.DataCase.setup_sandbox(tags)
+    PostlerChat.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 end

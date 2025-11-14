@@ -1,4 +1,4 @@
-# Drinkingbuddychat
+# PostlerChat
 
 To start your Phoenix server:
 

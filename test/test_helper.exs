@@ -1,2 +1,2 @@
 ExUnit.start()
-Ecto.Adapters.SQL.Sandbox.mode(Drinkingbuddychat.Repo, :manual)
+Ecto.Adapters.SQL.Sandbox.mode(PostlerChat.Repo, :manual)

@@ -7,19 +7,19 @@
 # General application configuration
 import Config
 
-config :drinkingbuddychat,
-  ecto_repos: [Drinkingbuddychat.Repo],
+config :postler_chat,
+  ecto_repos: [PostlerChat.Repo],
   generators: [timestamp_type: :utc_datetime, binary_id: true]
 
 # Configures the endpoint
-config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
+config :postler_chat, PostlerChatWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [json: DrinkingbuddychatWeb.ErrorJSON],
+    formats: [json: PostlerChatWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Drinkingbuddychat.PubSub,
+  pubsub_server: PostlerChat.PubSub,
   live_view: [signing_salt: "KHKEo1s/"]
 
 # Configures the mailer
@@ -29,7 +29,7 @@ config :drinkingbuddychat, DrinkingbuddychatWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :drinkingbuddychat, Drinkingbuddychat.Mailer, adapter: Swoosh.Adapters.Local
+config :postler_chat, PostlerChat.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configures Elixir's Logger
 config :logger, :default_formatter,
@@ -39,7 +39,7 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
-config :tesla, adapter: {Tesla.Adapter.Finch, name: DrinkingbuddychatFinch}
+config :tesla, adapter: {Tesla.Adapter.Finch, name: PostlerChatFinch}
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
